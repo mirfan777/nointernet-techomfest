@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->string('name');
+            $table->enum('role', ['admin', 'user', 'institution'])->default('user');
             $table->string('email')->unique();
             $table->string('password')->nullable(); // Nullable for Google OAuth
             $table->boolean('is_banned')->default(false);

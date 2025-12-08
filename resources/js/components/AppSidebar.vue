@@ -16,14 +16,46 @@ import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
+import { computed } from "vue";
+import { usePage } from "@inertiajs/vue3";
+
+
+const page = usePage();
+const user = page.props.auth.user;
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+        roles: ['admin'],
     },
+    {
+        title: 'admin',
+        href: '#',
+        icon: Folder,
+        roles: ['admin'],
+    },
+    {
+        title: 'user',
+        href: '#',
+        icon: Folder,
+        roles: ['user'],
+    },
+    {
+        title: 'institution',
+        href: '#',
+        icon: Folder,
+        roles: ['institution'],
+    }
 ];
+
+const filteredNavItems = computed(() => {
+    return mainNavItems.filter((item) => {
+        if (!item.roles) return true;
+        return item.roles.includes(user.role);
+    });
+});
 
 const footerNavItems: NavItem[] = [
     {
@@ -54,7 +86,7 @@ const footerNavItems: NavItem[] = [
         </SidebarHeader>
 
         <SidebarContent>
-            <NavMain :items="mainNavItems" />
+            <NavMain :items="filteredNavItems" />
         </SidebarContent>
 
         <SidebarFooter>
