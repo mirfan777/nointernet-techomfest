@@ -15,7 +15,8 @@ class address extends Model
     protected $fillable = [
         'user_id',
         'label',
-        'address',
+        'longitude',
+        'latitude',
         'city',
         'province',
         'postal_code',
@@ -25,7 +26,9 @@ class address extends Model
 
     protected $casts = [
         'is_default' => 'boolean',
-        'location' => 'string', // atau gunakan custom cast untuk geometry
+        'longitude' => 'float',
+        'latitude' => 'float',
+        'location' => 'string',
     ];
 
     public function user()
