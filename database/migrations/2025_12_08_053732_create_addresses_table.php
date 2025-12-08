@@ -15,7 +15,9 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->uuid('user_id');
             $table->string('label', 100);
-            $table->text('address');
+            $table->float('longitude');
+            $table->float('latitude');
+
             $table->string('city', 100);
             $table->string('province', 100);
             $table->string('postal_code', 10);
