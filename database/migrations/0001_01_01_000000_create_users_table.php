@@ -14,14 +14,13 @@ return new class extends Migration
     {
         // Ensure the 'roles' table migration runs before this migration.
         Schema::create('users', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->ulid('id')->primary();
             $table->string('name');
             $table->enum('role', ['admin', 'user', 'institution'])->default('user');
             $table->string('email')->unique();
             $table->string('password')->nullable(); // Nullable for Google OAuth
             $table->boolean('is_banned')->default(false);
             $table->timestamp('email_verified_at')->nullable();
-            $table->enum('role', ['user', 'admin', 'institution'])->default('user');
             $table->rememberToken();
             $table->softDeletes();
             $table->timestamps();

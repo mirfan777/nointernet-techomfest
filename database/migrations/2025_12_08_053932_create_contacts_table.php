@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('contacts', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('user_id');
+            $table->ulid('id')->primary();
+            $table->ulid('user_id');
             $table->string('provider', 50);
             $table->string('value');
             $table->text('url');

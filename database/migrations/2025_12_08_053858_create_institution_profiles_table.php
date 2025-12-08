@@ -12,14 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('institution_profiles', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('user_id');
+            $table->ulid('id')->primary();
+            $table->ulid('user_id');
             $table->string('institution_name');
             $table->string('institution_type');
             $table->string('phone');
             $table->string('website')->nullable();
-            $table->string('avatar')
+            $table->string('avatar')->nullable();
+            $table->timestamp('verified_at')->nullable();
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }

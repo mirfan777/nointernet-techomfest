@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('point_interesteds', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->ulid('id')->primary();
             $table->enum('point_type', ['swap', 'donation', 'event']);
-            $table->uuid('point_id'); // ID dari swap/donation/event point
-            $table->uuid('user_id');
+            $table->ulid('point_id'); // ID dari swap/donation/event point
+            $table->ulid('user_id');
             $table->timestamps();
 
             // Foreign key ke users

@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('user_profiles', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->uuid('user_id');
+            $table->ulid('id')->primary();
+            $table->ulid('user_id');
             $table->text('avatar')->nullable();
             $table->date('date_of_birth')->nullable();
             $table->timestamps();
