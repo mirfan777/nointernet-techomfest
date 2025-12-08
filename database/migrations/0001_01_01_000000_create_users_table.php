@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -11,13 +12,17 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Ensure the 'roles' table migration runs before this migration.
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('password')->nullable(); // Nullable for Google OAuth
+            $table->boolean('is_banned')->default(false);
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->enum('role', ['user', 'admin', 'institution'])->default('user');
             $table->rememberToken();
+            $table->softDeletes();
             $table->timestamps();
         });
 
