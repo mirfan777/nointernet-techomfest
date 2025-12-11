@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('event_points', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->ulid('user_id');
-            $table->enum('point_type', ['swap', 'donation', 'event'])->default('swap');
             $table->string('Title');
             $table->string('Description');
             $table->string('category')->nullable();

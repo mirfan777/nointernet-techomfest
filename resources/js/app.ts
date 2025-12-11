@@ -1,4 +1,6 @@
+// HAPUS LINE INI: import './bootstrap';
 import '../css/app.css';
+import 'leaflet/dist/leaflet.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
